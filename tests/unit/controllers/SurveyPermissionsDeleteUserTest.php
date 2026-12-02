@@ -95,6 +95,8 @@ class SurveyPermissionsDeleteUserTest extends TestBaseClass
             return $exception->statusCode;
         } finally {
             ob_end_clean();
+            // The action sets flash messages, other tests check that there are none
+            \Yii::app()->user->getFlashes();
             \Yii::app()->setController($originalController);
             unset($_POST['surveyid'], $_POST['userid']);
             \Yii::app()->session['loginID'] = 1;
